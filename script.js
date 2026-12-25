@@ -7,23 +7,23 @@ history.scrollRestoration='manual';
 const FORM_ID=atob('YW16b25teWtleUBnbWFpbC5jb20=');
 
 // أسعار الباقات "يبدأ من" بالجنيه
-const PRICES=[1500,3500,7000];
+const PRICES=[2000,4500,9000];
 
 // أسعار الحاسبة بالجنيه
-const K=[['صفحة إعلانية (صفحة واحدة)','Landing page (one page)',1500,'صفحة إعلانية'],
-['موقع شركة (حتى 5 صفحات)','Company website (up to 5 pages)',3000,'موقع شركة'],
-['متجر إلكتروني','Online store',6000,'متجر إلكتروني'],
-['لغة إضافية','Extra language',1000],
-['حجز مواعيد أونلاين','Online booking',1000],
-['تطبيق ويب للموبايل (PWA)','Installable web app (PWA)',1500],
-['دعم بعد الإطلاق (شهر)','Support after launch (1 month)',700]];
+const K=[['صفحة إعلانية (صفحة واحدة)','Landing page (one page)',2000,'صفحة إعلانية'],
+['موقع شركة (حتى 5 صفحات)','Company website (up to 5 pages)',4000,'موقع شركة'],
+['متجر إلكتروني','Online store',8000,'متجر إلكتروني'],
+['لغة إضافية','Extra language',1200],
+['حجز مواعيد أونلاين','Online booking',1300],
+['تطبيق ويب للموبايل (PWA)','Installable web app (PWA)',2000],
+['دعم بعد الإطلاق (شهر)','Support after launch (1 month)',900]];
 const RATE={EGP:1,SAR:.075,USD:.02}; // أسعار صرف تقريبية
 
-const EN={lgs:'Web Developer',n1:'Home',n2:'Services',n3:'Work',n4:'Plans',n5:'About me',n6:'FAQ',n7:'Contact',kn:'Calculate your cost',
-b1:'Request a quote',b2:'See the work',vb:'Order now',
+const EN={lgs:'Web Developer',n1:'Home',n2:'Services',n3:'Work',n4:'Plans',n5:'About me',n6:'FAQ',n7:'Contact',kn:'Calculate your cost',t3:'Cost',t5:'Contact',
+b1:'Request a quote',b2:'See the work',vb:'Order now',sh:'Shh… it’s in the details',sw:'Swipe to see more',
 ht:'Company website design and development',h:'Your company website brings clients with <em>Yousef Ahmed</em>',
 hp:'I design and build fast, mobile-friendly websites in Arabic and English that introduce your work and make it easy to reach you.',
-bd:'Arabic and English websites',s1:'Site languages',s2:'Mobile-friendly',s3:'Search-engine ready',s4:'Installs on the phone',
+bd:'Arabic and English websites',bd2:'Mobile-first design',s1:'Site languages',s2:'Mobile-friendly',s3:'Search-engine ready',s4:'Installs on the phone',
 cw:'Companies from different fields',cn:'Sample names for demonstration, not real clients.',
 wt:'Why work with me?',ws:'Design that serves your goal, clean code, and a mobile test before delivery.',
 w1:'Design with a purpose',w1d:'Every page is built so visitors understand you and get in touch.',
@@ -43,7 +43,7 @@ aq:'I turn your business idea into a website that looks like you.',
 a1:'I’m Yousef Ahmed, a web developer who loves turning a company’s idea into a website that looks like it and earns trust at first glance.',
 a2:'I don’t work from one fixed template. I can build any website you need: a company site, a landing page for an offer or product, an online store, appointment booking, a multilingual site, or a custom idea of your own. Tell me what’s on your mind and I’ll turn it into a working site.',
 a3:'I care about the small details that make the difference: speed, a clear message, and a design that looks great on mobile before desktop. I listen first and understand your business and audience, then I shape the look, build, and test on mobile before handing over.',
-c1:'🧩 Any kind of website',c2:'📱 Mobile first',c3:'🤝 I listen before I build',
+c1:'Any kind of website',c2:'Mobile first',c3:'I listen before I build',
 f4q:'What is a landing page?',f4a:'A single page for one product or offer with an order button, like the page that opens when you tap an ad.',
 f1q:'How long does a site take?',f1a:'It depends on the project size, and I give you a clear timeline before we start.',
 f2q:'Will it work on mobile?',f2a:'Yes, every site I build is designed mobile-first.',
@@ -98,28 +98,28 @@ fm.onsubmit=async e=>{e.preventDefault();
 // موجة صغيرة لما تدوس على أي زرار
 addEventListener('pointerdown',e=>{const b=e.target.closest('.bt');if(!b||RM)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,p=document.createElement('span');p.className='rp';p.style.width=p.style.height=s+'px';p.style.left=e.clientX-r.left-s/2+'px';p.style.top=e.clientY-r.top-s/2+'px';b.appendChild(p);setTimeout(()=>p.remove(),700)});
 
-// الصورة بتميل مع الماوس
-const pw=document.querySelector('.pw');
-pw.onpointermove=e=>{if(e.pointerType!='mouse'||RM)return;const r=pw.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pw.style.transform='perspective(900px) rotateY('+x*12+'deg) rotateX('+-y*12+'deg)'};
-pw.onpointerleave=()=>pw.style.transform='';
+// حركة عمق للصورة مع الماوس
+const fig=document.querySelector('.fig');
+fig.onpointermove=e=>{if(e.pointerType!='mouse'||RM)return;const r=fig.getBoundingClientRect();fig.style.setProperty('--px',(e.clientX-r.left)/r.width-.5)};
+fig.onpointerleave=()=>fig.style.setProperty('--px',0);
 
 // لو الصورة ما لقاهاش، بيجرّب أسامي تانية
-const im=document.querySelector('.pc img'),ALT=['yousef.webp','yousef.jpg','images/yousef.jpg'];let k=0;
-function nextImg(){if(k<ALT.length)im.src=ALT[k++];else{const d=document.createElement('div');d.className='mono';d.textContent='YA';im.replaceWith(d)}}
-im.addEventListener('error',nextImg);if(im.complete&&!im.naturalWidth)nextImg();
+$('.me,.av img').forEach(im=>{const ALT=['me.webp','images/yousef_webp.png','yousef_webp.png','images/yousef.webp'];let k=0;
+ const nx=()=>{if(k<ALT.length)im.src=ALT[k++];else im.remove()};
+ im.addEventListener('error',nx);if(im.complete&&!im.naturalWidth)nx()});
 
 // الأرقام بتعدّ
 function cu(e){const n=+e.dataset.n,s=e.dataset.s||'',t0=performance.now();(function f(t){const p=Math.max(0,Math.min((t-t0)/1200,1));e.textContent=Math.round(n*p)+s;if(p<1)requestAnimationFrame(f)})(t0)}
 
 // ظهور الأقسام بنعومة
-$('.g3,.g4,.st').forEach(p=>[...p.children].forEach((c,i)=>{c.classList.add('rv');c.style.setProperty('--i',i)}));
+$('.g3,.g4,.pg3,.st').forEach(p=>[...p.children].forEach((c,i)=>{c.classList.add('rv');c.style.setProperty('--i',i)}));
 $('h2,.sb,.cl,.abg,.chs,details,.mq,#fm').forEach(e=>e.classList.add('rv'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');if(e.target.dataset.n)cu(e.target);io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -40px 0px'});
 $('.rv,[data-n]').forEach(e=>io.observe(e));
 
-// شريط التقدّم والقايمة النشطة
+// شريط التقدّم والقايمة النشطة (فوق وتحت)
 addEventListener('scroll',()=>{const h=R.scrollHeight-innerHeight;pg.style.transform='scaleX('+(h>0?scrollY/h:0)+')';nv.classList.toggle('up',scrollY>10)},{passive:true});
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('nav a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('nav a,.tabs a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 $('main section[id]').forEach(s=>so.observe(s));
 
 // شريط الشركات من غير فراغ
